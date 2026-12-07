@@ -22,3 +22,47 @@ print(df.isnull().sum())
 
 print("\nDataset Shape")
 print(df.shape)
+
+# 2. CLEAN DATA
+
+# Standardize column names
+df.columns = df.columns.str.lower().str.replace(" ", "_")
+
+# Convert order date to datetime
+df["order_date"] = pd.to_datetime(df["order_date"], format="mixed", errors="coerce")
+
+# Convert unit price to numeric
+df["unit_price"] = (
+    df["unit_price"]
+    .str.replace("$", "", regex=False)
+    .str.replace(",", "", regex=False)
+)
+df["unit_price"] = pd.to_numeric(df["unit_price"], errors="coerce")
+
+# Remove rows with missing order dates
+df = df.dropna(subset=["order_date"])
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+# Clean product categories
+df["product_category"] = df["product_category"].str.strip().str.title()
+df["product_category"] = df["product_category"].replace({
+    "Electronix": "Electronics",
+    "Furnitu Re": "Furniture"
+})
+
+# Fill missing regions
+df["region"] = df["region"].fillna("Unknown")
+
+# Replace unusually high quantities with missing values
+df.loc[df["quantity_sold"] > 100, "quantity_sold"] = pd.NA
+
+# Fill missing quantities with the median
+median_quantity = df["quantity_sold"].median()
+df["quantity_sold"] = df["quantity_sold"].fillna(median_quantity)
+
+print("\nData After Cleaning")
+print(df.info())
+print("\nMissing Values After Cleaning")
+print(df.isnull().sum())

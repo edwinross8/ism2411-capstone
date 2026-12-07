@@ -128,3 +128,39 @@ plt.tight_layout()
 
 plt.savefig("charts/revenue_by_category_region.png", dpi=300, bbox_inches="tight")
 plt.show()
+
+# 6. BUSINESS QUESTION 2
+
+# Which region generates the lowest revenue,
+# and is its underperformance associated with lower
+# sales volume or lower average transaction value?
+
+regional_performance = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    transaction_count=("revenue", "count"),
+    average_transaction_value=("revenue", "mean")
+)
+
+print("\nBusiness Question 2: Regional Performance")
+print(regional_performance.sort_values("total_revenue"))
+
+# Create chart for Section 6
+regional_performance[["total_revenue"]].sort_values(
+    "total_revenue"
+).plot(
+    kind="bar",
+    figsize=(10, 6),
+    color="#006747",
+    legend=False
+)
+
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.xlabel("Region", labelpad=15)
+plt.ylabel("Total Revenue ($)")
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+plt.savefig("charts/revenue_by_region.png", dpi=300, bbox_inches="tight")
+plt.show()
+

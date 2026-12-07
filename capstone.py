@@ -7,7 +7,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# 1. LOAD DATA
+# 1. LOAD DATA ----------
 
 df = pd.read_csv("data/retail_sales.csv")
 
@@ -23,7 +23,7 @@ print(df.isnull().sum())
 print("\nDataset Shape")
 print(df.shape)
 
-# 2. CLEAN DATA
+# 2. CLEAN DATA. ----------
 
 # Standardize column names
 df.columns = df.columns.str.lower().str.replace(" ", "_")
@@ -66,3 +66,18 @@ print("\nData After Cleaning")
 print(df.info())
 print("\nMissing Values After Cleaning")
 print(df.isnull().sum())
+
+
+# 3. DERIVED COLUMNS ----------
+
+# Calculate revenue
+df["revenue"] = df["unit_price"] * df["quantity_sold"]
+
+# Extract month from order date
+df["month"] = df["order_date"].dt.month
+
+print("\nData With Derived Columns")
+print(df.head())
+
+print("\nRevenue Summary")
+print(df["revenue"].describe())

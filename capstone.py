@@ -240,3 +240,10 @@ plt.tight_layout()
 
 plt.savefig("charts/monthly_revenue.png", dpi=300, bbox_inches="tight")
 plt.show()
+
+
+# 8. EXPORT CLEANED DATASET ----------
+
+df.to_csv("data/retail_sales_cleaned.csv", index=False)
+
+print("\nCleaned dataset exported successfully.")

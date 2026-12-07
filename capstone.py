@@ -81,3 +81,18 @@ print(df.head())
 
 print("\nRevenue Summary")
 print(df["revenue"].describe())
+
+# 4. DESCRIPTIVE SUMMARY ----------
+
+print("\nOverall Sales Summary")
+print(df[["unit_price", "quantity_sold", "revenue"]].describe())
+
+print("\nRevenue by Product Category")
+print(df.groupby("product_category")["revenue"].sum().sort_values(ascending=False))
+
+print("\nRevenue by Region")
+print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
+
+print("\nRevenue by Customer Segment")
+print(df.groupby("customer_segment")["revenue"].sum().sort_values(ascending=False))
+

@@ -129,6 +129,9 @@ plt.tight_layout()
 plt.savefig("charts/revenue_by_category_region.png", dpi=300, bbox_inches="tight")
 plt.show()
 
+
+
+
 # 6. BUSINESS QUESTION 2
 
 # Which region generates the lowest revenue,
@@ -145,17 +148,20 @@ print("\nBusiness Question 2: Regional Performance")
 print(regional_performance.sort_values("total_revenue"))
 
 # Create chart for Section 6
-regional_performance[["total_revenue"]].sort_values(
-    "total_revenue"
-).plot(
+regional_performance.loc[
+    ["East", "North", "West", "South"], ["total_revenue"]
+].sort_values("total_revenue").plot(
     kind="bar",
     figsize=(10, 6),
-    color="#006747",
     legend=False
 )
 
+plt.gca().patches[0].set_facecolor("#CFC493")
+plt.gca().patches[1].set_facecolor("#80B0A6")
+plt.gca().patches[2].set_facecolor("#009374")
+plt.gca().patches[3].set_facecolor("#006747")
+
 plt.title("Total Revenue by Region")
-plt.xlabel("Region")
 plt.xlabel("Region", labelpad=15)
 plt.ylabel("Total Revenue ($)")
 plt.xticks(rotation=0)
@@ -164,3 +170,73 @@ plt.tight_layout()
 plt.savefig("charts/revenue_by_region.png", dpi=300, bbox_inches="tight")
 plt.show()
 
+
+
+
+# 7. BUSINESS QUESTION 3 
+
+# How does revenue fluctuate throughout the year,
+# which months perform above or below the monthly average,
+# and are there unusual changes worth investigating?
+
+# Calculate total revenue for each month
+monthly_revenue = df.groupby("month")["revenue"].sum()
+
+# Include all 12 months
+monthly_revenue = monthly_revenue.reindex(range(1, 13), fill_value=0)
+
+# Calculate average monthly revenue
+average_monthly_revenue = monthly_revenue.mean()
+
+print("\nBusiness Question 3: Monthly Revenue")
+print(monthly_revenue)
+
+print("\nAverage Monthly Revenue")
+print(average_monthly_revenue)
+
+print("\nMonths Above Average")
+print(monthly_revenue[monthly_revenue > average_monthly_revenue])
+
+print("\nMonths Below Average")
+print(monthly_revenue[monthly_revenue < average_monthly_revenue])
+
+# Calculate month-to-month percentage changes
+monthly_change = monthly_revenue.pct_change() * 100
+
+print("\nMonth-to-Month Revenue Changes (%)")
+print(monthly_change)
+
+
+
+# Create chart for Section 7
+monthly_revenue.plot(
+    kind="bar",
+    figsize=(12, 6),
+    color=[
+        "#006747", "#CFC493", "#009374", "#80B0A6",
+        "#006747", "#CFC493", "#009374", "#80B0A6",
+        "#006747", "#CFC493", "#009374", "#80B0A6"
+    ]
+)
+plt.axhline(
+    y=average_monthly_revenue,
+    color="#CFC493",
+    linestyle=":",
+    linewidth=2,
+    label="Monthly Average"
+)
+
+plt.title("Monthly Revenue in 2025")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(
+    ticks=range(12),
+    labels=["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    rotation=0
+)
+plt.legend()
+plt.tight_layout()
+
+plt.savefig("charts/monthly_revenue.png", dpi=300, bbox_inches="tight")
+plt.show()

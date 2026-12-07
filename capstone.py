@@ -96,3 +96,35 @@ print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
 print("\nRevenue by Customer Segment")
 print(df.groupby("customer_segment")["revenue"].sum().sort_values(ascending=False))
 
+# 5. BUSINESS QUESTION 1 ----------
+# Which product category generates the most revenue,
+# and is that category consistently strongest across regions?
+
+revenue_by_category_region = (
+    df.groupby(["product_category", "region"])["revenue"]
+    .sum()
+    .unstack()
+)
+
+print("\nBusiness Question 1: Revenue by Product Category and Region")
+print(revenue_by_category_region)
+
+print("\nTotal Revenue by Product Category")
+print(revenue_by_category_region.sum(axis=1).sort_values(ascending=False))
+
+# Create chart for #5.
+revenue_by_category_region[["East", "North", "South", "West"]].plot(
+    kind="bar",
+    figsize=(12, 6),
+    color=["#006747", "#CFC493", "#009374", "#80B0A6"]
+)
+
+plt.title("Revenue by Product Category Across Regions")
+plt.xlabel("Product Category")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(rotation=45, ha="right")
+plt.legend(title="Region")
+plt.tight_layout()
+
+plt.savefig("charts/revenue_by_category_region.png", dpi=300, bbox_inches="tight")
+plt.show()
